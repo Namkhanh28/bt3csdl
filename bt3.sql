@@ -1,0 +1,24 @@
+USE Shopping;
+CREATE TABLE Bookings (
+    booking_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    status VARCHAR(20)
+);
+INSERT INTO Bookings (user_id, status) VALUES
+(1, 'COMPLETED'), (1, 'COMPLETED'), (1, 'COMPLETED'), (1, 'COMPLETED'), (1, 'COMPLETED'), 
+(1, 'COMPLETED'), (1, 'COMPLETED'), (1, 'CANCELLED'), (1, 'CANCELLED'), (1, 'CANCELLED'),
+(2, 'COMPLETED'), (2, 'COMPLETED'), (2, 'COMPLETED'), (2, 'COMPLETED'),
+(2, 'CANCELLED'), (2, 'CANCELLED'), (2, 'CANCELLED'), (2, 'CANCELLED'),
+(3, 'CANCELLED'), (3, 'CANCELLED'), (3, 'CANCELLED'), 
+(3, 'CANCELLED'), (3, 'CANCELLED'), (3, 'CANCELLED');
+SELECT 
+    user_id,
+    COUNT(*) AS total_bookings,
+    SUM(CASE WHEN status = 'CANCELLED' THEN 1 ELSE 0 END) AS cancelled_bookings
+FROM 
+    Bookings
+GROUP BY 
+    user_id
+HAVING 
+    COUNT(*) >= 10 
+    AND SUM(CASE WHEN status = 'CANCELLED' THEN 1 ELSE 0 END) > 5;
